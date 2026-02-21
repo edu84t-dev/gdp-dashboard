@@ -1,0 +1,29 @@
+import streamlit as st
+import time
+
+st.set_page_config(page_title="Examine", page_icon="✝️")
+
+st.markdown("""
+    <style>
+    .stTextArea textarea { border: 2px solid #4a2c5a !important; border-radius: 10px; }
+    .stButton button { background-color: #4a2c5a !important; color: white !important; font-weight: bold; border-radius: 10px; }
+    .result { background-color: #ffffff; border-left: 6px solid #d4af37; padding: 20px; border-radius: 8px; color: #333; }
+    </style>
+""", unsafe_allow_html=True)
+
+st.markdown("<h1 style='text-align: center; color: #4a2c5a;'>✝️ EXAMINE</h1>", unsafe_allow_html=True)
+
+relato = st.text_area("Descreva seu relato para análise:", height=200, max_chars=800)
+
+if st.button("ANALISAR CONSCIÊNCIA"):
+    with st.spinner('Analisando...'):
+        time.sleep(1.5)
+        t = relato.lower()
+        if any(x in t for x in ["sexo", "pornografia", "roubo", "morte", "blasfêmia"]):
+            diag, rem, rot = "PECADO GRAVE (MORTAL)", "Busque Confissão Sacramental urgente. Faça Ato de Contrição.", "Padre, confesso que cometi pecados graves..."
+        elif any(x in t for x in ["ira", "raiva", "fofoca", "mentira", "impaciência"]):
+            diag, rem, rot = "PECADO VENIAL", "Ato de Contrição e caridade. Pode comungar.", "Padre, confesso que falhei na caridade e na paciência."
+        else:
+            diag, rem, rot = "PROVÁVEL ESCRÚPULO", "Fique em paz. Descarte o pensamento. Vá comungar.", "Padre, confesso que sofro de excessivo temor e escrúpulos."
+            
+        st.markdown(f"""<div class="result"><h3>{diag}</h3><p><strong>Remédio:</strong> {rem}</p><hr><p><strong>Roteiro:</strong> <i>"{rot}"</i></p></div>""", unsafe_allow_html=True)
